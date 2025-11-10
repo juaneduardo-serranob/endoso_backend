@@ -1,0 +1,41 @@
+[
+  {
+    "product": "Rumbo",
+    "tipoEndoso": "CambioFrecuencia",
+    "event": {
+      "description": "SolicitarEndoso",
+      "dynamicData": [
+        { "etiqueta": "ProductosVida", "default": "" },
+        { "etiqueta": "NombreUsuario", "default": "" },
+        { "etiqueta": "NumeroPolizaEndoso", "default": "" },
+        { "etiqueta": "TipoEndosoPol", "default": "Endoso Simple" },
+        { "etiqueta": "ResponsableAtencion", "default": "SAC" },
+        { "etiqueta": "EndosoModifPrima", "default": "Si" },
+        { "etiqueta": "InicioVigenciaEndoso", "default": "Default" },
+        { "etiqueta": "TipoVigenciaEndoso", "default": "" },
+        { "etiqueta": "EndososSimplesSACRumbo", "default": "TES008" },
+        { "etiqueta": "FechaSolicitud", "default": "" },
+        { "etiqueta": "FechaCliente", "default": "" },
+        { "etiqueta": "FechaEfectiva", "default": "" }
+      ]
+    },
+    "eventAppliedEntities": [
+      { "description": "SolicitarEndoso", "orderEvent": 1 },
+      { "description": "AprobarEndoso", "orderEvent": 2 }
+    ],
+    "riskUnitEntities": [
+      {
+        "insuranceObjectEntities": [
+          {
+            "insuranceObjectNumber": "1",
+            "coverageEntities": [],
+            "participationEntities": []
+          }
+        ],
+        "plansEntity": { "description": "PlanRumbo" },
+        "riskUnitNumber": "1"
+      }
+    ],
+    "participationEntities": []
+  }
+]

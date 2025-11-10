@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Endorse Translator - Frontend</title>
+  </head>
+  <body>
+    <h1>Endorse Translator</h1>
+    <textarea id="input" cols="80" rows="12">{
+  "policyNumber": "08200000049",
+  "idEnvio": 5984,
+  "frecuencia": "Semestral",
+  "tipoEndoso": "CambioFrecuencia",
+  "producto": "Rumbo",
+  "plan": "PlanRumbo",
+  "moneda": "Nuevo Sol",
+  "usuario": "interface.servicios",
+  "fechaSolicitud": "2025-08-27",
+  "fechaCliente": "2025-08-27",
+  "fechaEfectiva": "2025-09-01"
+}</textarea>
+    <br />
+    <button id="send">Translate</button>
+    <pre id="output"></pre>
+
+    <script>
+      document.getElementById('send').addEventListener('click', async () => {
+        const input = JSON.parse(document.getElementById('input').value);
+        const res = await fetch('/endorse/translate', { method: 'POST', body: JSON.stringify(input), headers: { 'Content-Type': 'application/json' } });
+        const json = await res.json();
+        document.getElementById('output').textContent = JSON.stringify(json, null, 2);
+      });
+    </script>
+  </body>
+</html>
